@@ -97,10 +97,9 @@ Tokens expire after 24 hours.
 | --- | --- | --- | --- |
 | `POST` | `/register` | Public | Register and receive a token |
 | `POST` | `/login` | Public | Authenticate and receive a token |
-| `POST` | `/funds-transfer` | Authenticated | Secured test endpoint |
-| `PATCH` | `/transfer-funds` | Authenticated | Transfer funds between existing accounts |
+| `POST` | `/transfer-funds` | Authenticated | Transfer funds between existing accounts |
 
-`PATCH /transfer-funds` expects this JSON body:
+`POST /transfer-funds` expects this JSON body:
 
 ```json
 {
