@@ -12,9 +12,13 @@ import com.joasasewe.bankapp.repository.CustomerAccountRepository;
 public class CustomerAccountService {
 
     private final CustomerAccountRepository customerAccountRepository;
+    private final CustomerTransactionService customerTransactionService;
 
-    public CustomerAccountService(CustomerAccountRepository customerAccountRepository) {
+    public CustomerAccountService(
+            CustomerAccountRepository customerAccountRepository,
+            CustomerTransactionService customerTransactionService) {
         this.customerAccountRepository = customerAccountRepository;
+        this.customerTransactionService = customerTransactionService;
     }
 
     public boolean isAccountBalanceValid(String accountNumber) {
@@ -60,6 +64,7 @@ public class CustomerAccountService {
 
         customerAccountRepository.save(originAccount);
         customerAccountRepository.save(destinationAccount);
+        customerTransactionService.recordTransaction(originAccountNumber, destinationAccountNumber, amountToSend);
 
         return "Transfer successful. New balance: " + originAccount.getAccountBalance();
     }
