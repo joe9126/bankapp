@@ -35,11 +35,4 @@ public class BankAccountController {
                 body(ApiResponse.success(HttpStatus.CREATED.value(), result, null));
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ApiResponse<Void>> handleInvalidTransfer(IllegalArgumentException exception) {
-        return ResponseEntity.
-               badRequest().
-               body(ApiResponse.error(HttpStatus.BAD_REQUEST.value(),
-                    exception.getMessage()));
-    }
 }
