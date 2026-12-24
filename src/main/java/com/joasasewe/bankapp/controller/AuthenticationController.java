@@ -2,12 +2,14 @@ package com.joasasewe.bankapp.controller;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import com.joasasewe.bankapp.dto.ApiResponse;
 import com.joasasewe.bankapp.model.AuthenticationResponse;
 import com.joasasewe.bankapp.model.User;
 import com.joasasewe.bankapp.service.AuthenticationService;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
+
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -21,18 +23,21 @@ public class AuthenticationController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthenticationResponse> register(@RequestBody User request) {
-        return ResponseEntity.ok(authenticationService.register(request));
+    public ResponseEntity<ApiResponse<AuthenticationResponse>> register(@RequestBody User request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+            ApiResponse.success(HttpStatus.CREATED.value(), "Registration successful", authenticationService.register(request))
+        );
+       
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthenticationResponse> login(@RequestBody User request){
-        return ResponseEntity.ok(authenticationService.authenticate(request));
+    public ResponseEntity<ApiResponse<AuthenticationResponse>> login(@RequestBody User request){
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(
+        
+        ApiResponse.success(
+            HttpStatus.OK.value(),"Login successful", authenticationService.authenticate(request) )
+        );
     }    
     
-    @PostMapping("/funds-transfer")
-    public ResponseEntity<String> securedUrl(){
-        return ResponseEntity.ok("Hello from a secured URL");
-    }
 
 }
