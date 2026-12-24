@@ -5,6 +5,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.joasasewe.bankapp.exception.UsernameAlreadyExistsException;
 import com.joasasewe.bankapp.model.AuthenticationResponse;
 import com.joasasewe.bankapp.model.User;
 import com.joasasewe.bankapp.repository.UserRepository;
@@ -25,10 +26,18 @@ public class AuthenticationService {
     }
 
     public AuthenticationResponse register(User request){
+        String username = request.getUsername();
+        if(username==null || username.isBlank()){
+            throw new IllegalArgumentException("Username cannot be empty");
+        }
+        username = username.trim();
+        if(userRepository.existsByUsername(username)){
+            throw new UsernameAlreadyExistsException("Username is already taken");
+        }
         User user = new User();
         user.setFirstName(request.getFirstName());
         user.setLastName(request.getLastName());
-        user.setUsername(request.getUsername());
+        user.setUsername(username);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(request.getRole());
 

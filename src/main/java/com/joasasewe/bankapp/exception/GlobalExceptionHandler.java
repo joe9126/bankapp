@@ -2,6 +2,7 @@ package com.joasasewe.bankapp.exception;
 
 import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -62,5 +63,19 @@ public ResponseEntity<ApiResponse<Void>> handleException(Exception ex){
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
         ApiResponse.error(HttpStatus.INTERNAL_SERVER_ERROR.value(),"An unexpected error occured"
     ));
+}
+
+@ExceptionHandler(UsernameAlreadyExistsException.class)
+public ResponseEntity<ApiResponse<Void>> handleDuplicateUsername(UsernameAlreadyExistsException exception){
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(ApiResponse.error(HttpStatus.CONFLICT.value(), exception.getMessage()));
+}
+
+@ExceptionHandler(DataIntegrityViolationException.class)
+public ResponseEntity<ApiResponse<Void>> handleDataIntegrityViolation(DataIntegrityViolationException exception){
+    log.warn("Data integrity violation", exception);
+    return ResponseEntity.status(HttpStatus.CONFLICT)
+            .body(
+                ApiResponse.error(HttpStatus.CONFLICT.value(),"Request conflicts with existing data"));
 }
 }

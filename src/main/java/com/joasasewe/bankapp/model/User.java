@@ -16,6 +16,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 @Table(name="users")
@@ -25,16 +27,20 @@ public class User implements UserDetails{
     @GeneratedValue(strategy=GenerationType.UUID)
     private UUID id;
 
+    @NotBlank(message="first name is required")
     private String firstName;
+    @NotBlank(message="last name is required")
     private String lastName;
+    @NotBlank(message="username is required")
     private String username;
 
-    // private UUID customerAccountId;
-
+    
     @Column(name="password")
+    @NotBlank(message="password is required")
     private  String password;
 
     @Enumerated(value=EnumType.STRING)
+    @NotNull(message="role is required")
     Role role;
 
     public User(){}
